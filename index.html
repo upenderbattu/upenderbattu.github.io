@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Upender Reddy Battu · Platform & Site Reliability Engineer</title>
+<meta name="description" content="Platform and Site Reliability Engineer: Kubernetes platforms, observability and SLOs, incident response, and AI agents that help with operations safely.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f6f6f3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1012" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://upenderbattu.com/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://upenderbattu.com/">
+<meta property="og:title" content="Upender Reddy Battu · Platform & Site Reliability Engineer">
+<meta property="og:description" content="A production platform on a $0 budget, chaos drills with postmortems, and read-only AI agents for Kubernetes operations.">
+<meta property="og:image" content="https://upenderbattu.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap row">
+    <a class="mark" href="#top" aria-label="Upender Reddy Battu, home">UB</a>
+    <nav aria-label="Sections">
+      <a href="#platform">Platform</a>
+      <a href="#drills">Drills</a>
+      <a href="#ai">AI for SRE</a>
+      <a href="#writing">Writing</a>
+      <a class="wide" href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero wrap" id="top">
+  <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Platform &amp; Site Reliability Engineer</p>
+  <h1>Upender Reddy Battu</h1>
+  <p class="lede">I run production systems and make them boring. More than ten years of it: seven as an SRE at <strong>Yahoo</strong> across 100,000+ systems, and now building the AWS and Kubernetes platform for <strong>Volkswagen Group's</strong> autonomous driving program.</p>
+  <p class="lede2">On my own time I build things I can break on purpose: a production platform on a $0 budget that I put through chaos drills, and AI agents that help with operations but can't change what they look at.</p>
+  <div class="cta">
+    <a class="btn primary" href="https://github.com/upenderbattu">GitHub</a>
+    <a class="btn" href="https://www.linkedin.com/in/upender-reddy-battu">LinkedIn</a>
+    <a class="btn" href="https://medium.com/@upenderrbattu">Medium</a>
+  </div>
+  <dl class="stats">
+    <div><dt>Years in production</dt><dd>10+</dd></div>
+    <div><dt>Systems at Yahoo</dt><dd>100,000+</dd></div>
+    <div><dt>Monthly cost of my platform</dt><dd>$0</dd></div>
+    <div><dt>Drills run / fixes shipped</dt><dd>3 / 5</dd></div>
+  </dl>
+</section>
+
+<section class="band" id="platform" aria-labelledby="platform-h">
+  <div class="wrap">
+    <p class="kicker">Featured project</p>
+    <h2 id="platform-h">A production platform for $0 a month</h2>
+    <p class="intro">A web app I use every day (offline-first on the phone, a Go API, Postgres) run the way I'd run a service at work: infrastructure as code, GitOps releases pinned by digest, backups that are restored to prove they work, SLOs with burn-rate alerts that page my phone, and drills with blameless postmortems. All of it on one Oracle Cloud Always Free Arm VM.</p>
+
+    <ol class="flow" aria-label="Release flow">
+      <li><b>git push</b><span>to main</span></li>
+      <li><b>CI</b><span>tests, multi-arch image</span></li>
+      <li><b>Trivy</b><span>scan by digest, fail on fixable HIGH</span></li>
+      <li><b>Release commit</b><span>tag + digest pinned in Git</span></li>
+      <li><b>Argo CD</b><span>syncs the cluster</span></li>
+      <li><b>Rollback</b><span><code>git revert</code>, ~10 s</span></li>
+    </ol>
+
+    <div class="grid">
+      <article class="card">
+        <h3>Infrastructure</h3>
+        <ul>
+          <li>Terraform for Oracle Cloud and Cloudflare DNS, state in a versioned bucket</li>
+          <li>k3s on an Ampere A1 VM (4 OCPU, 24 GB)</li>
+          <li>Admin over Tailscale only; just 80/443 open to the internet</li>
+          <li>A $1 budget alert to catch mistakes</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>Delivery</h3>
+        <ul>
+          <li>Argo CD app of apps; every change is a Git commit</li>
+          <li>Images released only after a scan of the exact pushed digest</li>
+          <li><code>helm lint</code>, kubeconform and a NetworkPolicy selector check in CI</li>
+          <li>Rolling updates with zero failed requests under load</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>Data</h3>
+        <ul>
+          <li>CloudNativePG (Postgres 17), backups to object storage with the Barman Cloud plugin</li>
+          <li>Restore drill into a scratch cluster: passed in 85 s</li>
+          <li>Offline-first sync API, last write wins per day</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>Observability</h3>
+        <ul>
+          <li>Prometheus, Grafana, Loki with Alloy, and a blackbox probe every 30 s from outside</li>
+          <li>SLOs: 99.5% availability, 95% of requests under 300 ms</li>
+          <li>Multi-window burn-rate alerts, generated and unit-tested with promtool</li>
+          <li>Pages to my phone through ntfy; a dead man's switch on Healthchecks.io</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>Security</h3>
+        <ul>
+          <li>Sealed Secrets, cert-manager with Let's Encrypt</li>
+          <li>NetworkPolicies between the app and the database</li>
+          <li>Separate read-only identity for AI agents: no Secrets, no writes</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>AI in the loop</h3>
+        <ul>
+          <li>An MCP connector so Claude can edit my plan: scoped token, audit log, rate limits, metrics</li>
+          <li>The read-only triage agent below, used for real during drills</li>
+        </ul>
+      </article>
+    </div>
+    <p class="note">The repository is private because the app holds personal data. I'm happy to walk through it.</p>
+  </div>
+</section>
+
+<section class="wrap" id="drills" aria-labelledby="drills-h">
+  <p class="kicker">Chaos engineering</p>
+  <h2 id="drills-h">Break it on purpose, measure, fix, write it up</h2>
+  <p class="intro">Each drill runs against production under load from outside, measures what users saw and how fast I found out, and ends with a blameless postmortem and a change.</p>
+
+  <figure class="timeline">
+    <figcaption><b>Drill 3: a one-label typo in a NetworkPolicy.</b> Harmless for five minutes, then an outage at the next pod restart.</figcaption>
+    <div class="tl" role="img" aria-label="Timeline over 12 minutes: bad policy live at 0, no effect for 5 minutes, pods restart at 5 minutes and the outage starts, alert at 8 minutes 10 seconds, revert at 10 minutes 50 seconds, recovered at 11 minutes 41 seconds.">
+      <div class="seg latent" style="left:0;width:42%"><span>latent, 0 failed requests</span></div>
+      <div class="seg down" style="left:42.4%;width:54%"><span>outage, 503s</span></div>
+      <div class="pin start" style="left:0"><i></i><span>policy live</span></div>
+      <div class="pin b" style="left:42.4%"><i></i><span>pods restart</span></div>
+      <div class="pin alert" style="left:68%"><i></i><span>paged</span></div>
+      <div class="pin b" style="left:90.3%"><i></i><span>revert</span></div>
+      <div class="pin ok" style="left:97.4%"><i></i><span>healthy</span></div>
+    </div>
+    <div class="ticks" aria-hidden="true"><span>0</span><span>3 min</span><span>6 min</span><span>9 min</span><span>12 min</span></div>
+  </figure>
+
+  <div class="drills">
+    <article class="drill">
+      <h3>Pod crash under load</h3>
+      <p class="meta">Real crash, not a graceful delete</p>
+      <p><b>Saw:</b> 12 of 951 requests failed (502) for about a second, while the proxy still routed to the dead pod.</p>
+      <p><b>Changed:</b> retry middleware at the ingress. Now 3 to 6 per crash, and the app's sync covers those.</p>
+    </article>
+    <article class="drill">
+      <h3>A release that crashes on start</h3>
+      <p class="meta">Bad image shipped through Git</p>
+      <p><b>Saw:</b> zero failed requests (the rollout kept the old pods), but nothing named the problem for 11 minutes.</p>
+      <p><b>Changed:</b> a release-stuck alert after 5 minutes, tested with promtool. It fired on its first real chance.</p>
+    </article>
+    <article class="drill">
+      <h3>NetworkPolicy label typo</h3>
+      <p class="meta">Latent failure</p>
+      <p><b>Saw:</b> a 6.5-minute outage. Paged in 3 min 8 s; root cause in 2 min 40 s with the read-only AI triage agent.</p>
+      <p><b>Changed:</b> a CI check that every policy selector matches a real pod; the app now waits for the database instead of crash-looping; the agent gained a NetworkPolicy tool.</p>
+    </article>
+  </div>
+</section>
+
+<section class="band" id="ai" aria-labelledby="ai-h">
+  <div class="wrap">
+    <p class="kicker">AI for SRE</p>
+    <h2 id="ai-h">Agents that can look, but can't touch</h2>
+    <div class="proj">
+      <article class="card big">
+        <div class="row between">
+          <h3>k8s-triage-mcp</h3>
+          <span class="pill">Open source</span>
+        </div>
+        <p>Ask Claude why a service is failing and get the root cause, the event or log line that proves it, and a fix for a human to run. It works through my own MCP server with read-only tools, as a Kubernetes identity that can't write or read Secrets.</p>
+        <ul class="facts">
+          <li><b>Follows the chain</b> from a crashing pod to the dependency that's really broken</li>
+          <li><b>Measured:</b> an eval with planted failures, a keyword grader and a calibrated model judge; 96–100% across Opus, Sonnet and Haiku with the included prompt</li>
+          <li><b>Safe:</b> a prompt injection planted in a pod log gets reported, not obeyed</li>
+          <li><b>Used in production</b> during my NetworkPolicy drill</li>
+        </ul>
+        <p class="links"><a href="https://github.com/upenderbattu/sre-agent-lab">Code and write-up on GitHub →</a></p>
+      </article>
+      <article class="card big">
+        <div class="row between">
+          <h3>eks-upgrade-agent</h3>
+          <span class="pill muted">In progress</span>
+        </div>
+        <p>A read-only agent that prepares Kubernetes and EKS upgrades: it finds what blocks the next version (removed APIs, incompatible charts, PDBs that block draining, risky webhooks, version skew), ranks it with evidence, and writes an ordered plan for a human.</p>
+        <ul class="facts">
+          <li><b>Version facts from sourced data files,</b> never from model memory</li>
+          <li><b>A lab with planted blockers,</b> each with a look-alike decoy to catch false alarms</li>
+          <li><b>Next:</b> the agent itself, then pull requests for human review</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" id="writing" aria-labelledby="writing-h">
+  <p class="kicker">Writing</p>
+  <h2 id="writing-h">Notes from production</h2>
+  <ul class="posts">
+    <li><a href="https://medium.com/@upenderrbattu/i-built-an-ai-agent-that-cant-break-my-kubernetes-cluster-grading-it-was-the-hard-part-84093b24a5c4"><span>I Built an AI Agent That Can't Break My Kubernetes Cluster. Grading It Was the Hard Part.</span><em>AI for SRE</em></a></li>
+    <li><a href="https://medium.com/@upenderrbattu/shipping-logs-from-many-eks-clusters-to-amazon-opensearch-without-passwords-or-per-cluster-config-9e673d238e6d"><span>Shipping Logs from Many EKS Clusters to Amazon OpenSearch, Without Passwords or Per-Cluster Config</span><em>Observability</em></a></li>
+    <li><a href="https://medium.com/@upenderrbattu/the-reverse-proxy-that-worked-for-three-weeks-ddc9bb41eeb9"><span>The Reverse Proxy That Worked for Three Weeks</span><em>Incidents</em></a></li>
+    <li><a href="https://medium.com/@upenderrbattu/i-thought-i-understood-kubernetes-services-2312fe6b4308"><span>I Thought I Understood Kubernetes Services</span><em>Kubernetes</em></a></li>
+  </ul>
+</section>
+
+<section class="band" aria-labelledby="skills-h">
+  <div class="wrap">
+    <h2 id="skills-h" class="small-h">What I work with</h2>
+    <div class="skills">
+      <div><h3>Platforms</h3><p>Kubernetes, EKS, k3s, Karpenter, Argo CD, Istio, Helm, Terraform, AWS, Oracle Cloud</p></div>
+      <div><h3>Observability</h3><p>Prometheus, Grafana, Loki, OpenSearch, Fluent Bit, OpenTelemetry</p></div>
+      <div><h3>Reliability</h3><p>SLOs and error budgets, burn-rate alerting, incident response, chaos drills, postmortems</p></div>
+      <div><h3>AI for SRE</h3><p>MCP servers, Claude, least-privilege agents, evals with calibrated judges</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap contact" id="contact" aria-labelledby="contact-h">
+  <h2 id="contact-h">Let's talk reliability</h2>
+  <p>The quickest way to reach me is LinkedIn.</p>
+  <div class="cta">
+    <a class="btn primary" href="https://www.linkedin.com/in/upender-reddy-battu">Message me on LinkedIn</a>
+    <a class="btn" href="https://github.com/upenderbattu">GitHub</a>
+    <a class="btn" href="https://medium.com/@upenderrbattu">Medium</a>
+  </div>
+</section>
+
+</main>
+
+<footer class="wrap foot">
+  <p>Hand-written HTML and CSS, no tracking. Hosted on GitHub Pages, DNS in Terraform. Cost: $0.</p>
+  <p>© 2026 Upender Reddy Battu</p>
+</footer>
+</body>
+</html>
